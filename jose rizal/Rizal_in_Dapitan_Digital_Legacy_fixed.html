@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rizal in Dapitan: A Digital Legacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d9c9a8;--beige:#e9dcc3;--cream:#f8f1df;--brown:#3e2a1c;--gold:#b8913a;--green:#2f4a36;--ink:#3e2a1c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d140d}}
+:root[data-theme="dark"]{--bg:#1d140d}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;line-height:1.55}
+.sheet{max-width:820px;margin:0 auto;background:var(--cream);box-shadow:0 0 40px #0004}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0}
+.hero{background:var(--green);color:var(--cream);text-align:center;padding:36px 20px 28px;border-bottom:6px double var(--gold)}
+.hero small{letter-spacing:.3em;color:var(--gold);font-size:.75rem;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.1;margin:10px 0 6px;font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:0 auto;max-width:520px;font-size:.95rem;opacity:.9}
+.portrait{width:150px;height:180px;margin:18px auto 6px;display:block}
+.portrait-photo{width:auto;max-width:min(240px,80%);height:auto;max-height:300px;object-fit:contain;margin:18px auto 6px;display:block;background:var(--cream);padding:6px;border:4px double var(--gold);border-radius:6px;box-shadow:0 4px 14px #0004}
+.photo-fig{margin:14px auto 10px;max-width:560px;text-align:center;background:#f3e9d0;border:1px solid var(--gold);border-radius:8px;padding:10px}
+.photo-fig img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:var(--beige);border:3px solid var(--cream);outline:1px solid var(--gold);border-radius:4px}
+.photo-fig a{display:block;cursor:zoom-in}
+.photo-fig figcaption{font-size:.72rem;font-style:italic;margin-top:7px;color:var(--brown)}
+.photo-credit{font-size:.68rem;color:var(--green)}
+.cap{font-size:.7rem;font-style:italic;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chips b{border:1px solid var(--gold);padding:4px 12px;border-radius:99px;font-size:.78rem;font-weight:600}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brown);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+nav a{color:var(--cream);text-decoration:none;font:600 .8rem 'Lora',serif;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;border:1px solid var(--gold)}
+nav a:hover{background:var(--gold);color:var(--brown)}
+.timeline{display:flex;justify-content:space-between;position:relative;margin:26px 22px 8px;font-size:.72rem;text-align:center}
+.timeline:before{content:"";position:absolute;left:4%;right:4%;top:9px;height:3px;background:var(--gold)}
+.timeline div{position:relative;flex:1}
+.timeline i{display:block;width:18px;height:18px;border-radius:50%;background:var(--green);border:3px solid var(--gold);margin:0 auto 4px}
+.timeline b{display:block;color:var(--green)}
+.intro{padding:6px 24px 4px;text-align:center;font-size:.95rem}
+.card{display:grid;grid-template-columns:64px 1fr;gap:14px;margin:18px 16px;padding:18px;background:var(--beige);border-left:6px solid var(--gold);border-radius:6px;position:relative}
+.card:nth-of-type(even){background:#efe5cc;border-left-color:var(--green)}
+.num{width:56px;height:56px;border-radius:50%;background:var(--brown);color:var(--gold);font:800 1.5rem 'Playfair Display',serif;display:grid;place-items:center;border:3px double var(--gold)}
+.card h2{font-size:1.2rem;color:var(--green);line-height:1.2}
+.tag{display:inline-block;background:var(--gold);color:var(--brown);font-size:.7rem;font-weight:600;padding:1px 9px;border-radius:99px;margin:4px 0 6px}
+.card p{margin:4px 0;font-size:.92rem}
+.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-6px;margin-right:6px;color:var(--gold)}
+.fig{margin:10px 0 0;text-align:center}
+.fig svg{max-width:100%;height:auto;background:var(--cream);border:1px solid var(--gold);border-radius:4px}
+.fig figcaption{font-size:.7rem;font-style:italic;margin-top:3px}
+.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 16px 0;text-align:center}
+.pillars div{background:var(--green);color:var(--cream);border-radius:6px;padding:10px 2px;font-size:.7rem;font-weight:600}
+.pillars .ic{display:block;margin:0 auto 4px;width:30px;height:30px}
+.h-band{margin:26px 0 0;background:var(--brown);color:var(--gold);text-align:center;padding:10px;font:600 .9rem 'Lora',serif;letter-spacing:.2em;text-transform:uppercase}
+.tech{margin:22px 16px;padding:22px;background:var(--green);color:var(--cream);border:3px double var(--gold);border-radius:8px}
+.tech h2{color:var(--gold);font-size:1.3rem;margin-bottom:8px}
+.tech p{margin:0;font-size:.95rem}
+.refs{margin:18px 16px 0;padding:18px 20px;background:var(--beige);border-radius:6px;font-size:.78rem}
+.refs h2{color:var(--green);font-size:1.1rem;margin-bottom:6px}
+.refs ol{margin:0;padding-left:18px}
+.refs li{margin:5px 0;word-break:break-word}
+.note{font-size:.72rem;font-style:italic;margin-top:8px}
+footer{background:var(--green);color:var(--cream);text-align:center;padding:16px;font-size:.78rem;margin-top:22px;border-top:6px double var(--gold)}
+@media (max-width:520px){.card{grid-template-columns:1fr}.num{width:46px;height:46px;font-size:1.2rem}.pillars{grid-template-columns:repeat(5,1fr)}}
+.img-missing{min-height:150px;display:flex;align-items:center;justify-content:center;padding:26px 14px;text-align:center;font-size:.8rem;font-style:italic;background:#e9dcc3;border:1px dashed #b8913a;color:#3e2a1c}
+
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:20}
+.tl{margin:22px 16px 6px}
+.tl h2{text-align:center;color:var(--green);font-size:1.15rem;margin-bottom:8px}
+.tl-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tl-btns button{font:600 .74rem 'Lora',serif;background:var(--beige);color:var(--brown);border:1px solid var(--gold);border-radius:99px;padding:6px 11px;cursor:pointer}
+.tl-btns button[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+.tl-panel{margin-top:10px;background:var(--brown);color:var(--cream);border-radius:8px;padding:14px 16px;min-height:96px;border-left:6px solid var(--gold)}
+.tl-panel b{display:block;color:var(--gold);font:800 1.05rem 'Playfair Display',serif;margin-bottom:4px}
+.tl-panel span{font-size:.9rem}
+.quiz{margin:22px 16px;padding:20px;background:var(--beige);border:3px double var(--gold);border-radius:8px}
+.quiz h2{color:var(--green);font-size:1.2rem;margin-bottom:4px}
+.quiz .q{margin:14px 0 0;font-weight:600}
+.quiz .opts{display:grid;gap:6px;margin-top:6px}
+.quiz button{font:400 .88rem 'Lora',serif;text-align:left;background:var(--cream);color:var(--brown);border:1px solid var(--gold);border-radius:6px;padding:8px 10px;cursor:pointer}
+.quiz button.ok{background:#cfe0c8;border-color:var(--green)}
+.quiz button.no{background:#e8c9bd;border-color:#8a3b25}
+.quiz .fb{font-size:.8rem;font-style:italic;min-height:1.2em;margin-top:4px}
+.quiz .score{margin-top:14px;font-weight:600;color:var(--green)}
+.js .card.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .card.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .card.reveal{opacity:1;transform:none;transition:none}}
+@media print{.progress,nav{display:none}.js .card.reveal{opacity:1;transform:none}.card,.photo-fig{break-inside:avoid}body{background:#fff}.sheet{box-shadow:none}}
+.photo-fig svg{display:block;width:100%;height:auto;border:3px solid var(--cream);outline:1px solid var(--gold);border-radius:4px}
+.photo-fig .slot{display:none}
+.photo-fig.has-photo .slot{display:block}
+.photo-fig.has-photo>svg{display:none}
+.tools{text-align:center;margin:8px 16px 0;font-size:.8rem}
+.tools button,.addph{font:600 .75rem 'Lora',serif;background:var(--green);color:var(--cream);border:1px solid var(--gold);border-radius:99px;padding:6px 12px;cursor:pointer}
+.addph{display:block;margin:8px auto 0;background:var(--beige);color:var(--brown)}
+.fig .slot{display:none;width:100%;height:auto;max-height:80vh;object-fit:contain;background:var(--beige);border:3px solid var(--cream);outline:1px solid var(--gold);border-radius:4px}
+.fig.has-photo .slot{display:block}.fig.has-photo>svg{display:none}
+.photo-fig.has-photo .img-missing{display:none}
+@media print{.addph,.tools{display:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<div class="progress" id="bar"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h7z"/></symbol>
+<symbol id="med" viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M12 22V11M12 12C12 7 8 5 4 5c0 5 3 7 8 7M12 15c0-4 3-7 8-7 0 5-3 8-8 8"/></symbol>
+<symbol id="boat" viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6zM12 3v12M12 4l6 8h-6"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+</svg>
+
+<div class="sheet">
+<header class="hero">
+  <small>Dapitan, Zamboanga del Norte · 1892–1896</small>
+  <h1>RIZAL IN DAPITAN:<br><span>A DIGITAL LEGACY</span></h1>
+  <p>Four years of exile that became one of the most productive chapters in the life of Dr. José Rizal.</p>
+  <img onerror="this.onerror=null;this.outerHTML='<div class=\'img-missing\'>Photo could not load. Open this file in a web browser with internet access, or embed the image file.</div>'" referrerpolicy="no-referrer" class="portrait-photo" src="https://upload.wikimedia.org/wikipedia/commons/b/be/Dr_Jose_Rizal.jpg" alt="Historical photograph of Dr. José Rizal, circa 1896" loading="eager">
+  <div class="cap">Historical photograph of Dr. José Rizal · Public domain</div>
+  <div class="chips"><b>4 years in exile</b><b>10 key moments</b><b>5 fields of contribution</b></div>
+</header>
+
+<nav aria-label="Jump to section">
+<a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a><a href="#s9">9</a><a href="#s10">10</a>
+</nav>
+
+<section class="tl" aria-label="Interactive timeline">
+  <h2>Interactive Timeline: Tap an Event</h2>
+  <div class="tl-btns" id="tlb"></div>
+  <div class="tl-panel" id="tlp" aria-live="polite"></div>
+</section>
+<p class="intro">Ten key points, five fields of contribution and one remarkable exile. Tap a number above to jump to a section, then test yourself with the quiz near the end.</p>
+<div class="tools"><button type="button" id="savecopy">Download a copy with my photos</button><div style="margin-top:6px">Have your own photos? Tap “Add or replace photo” under any picture. Photos are resized, kept in this browser and saved into the downloaded copy.</div></div>
+
+<section class="card" id="s1"><div class="num">1</div><div>
+  <h2><svg class="ic"><use href="#pin"/></svg>Arrival in Dapitan</h2><span class="tag">July 17, 1892</span>
+  <p>After founding La Liga Filipina in Manila, Rizal was arrested on July 6, 1892. Spanish authorities, angered by his anti-friar writings, exiled him without trial. He sailed on the steamer <i>Cebu</i> and reached Dapitan, then a remote Mindanao town, on July 17.</p>
+  <figure class="fig"><svg viewBox="0 0 300 190" role="img" aria-label="Schematic map of Mindanao showing Dapitan">
+    <rect width="300" height="190" fill="#e9dcc3"/>
+    <path d="M20 40L45 30L62 48L85 56L110 48L150 38L190 46L225 36L252 62L264 98L247 133L225 158L200 172L190 148L170 158L150 136L135 158L110 148L95 120L70 108L50 90L32 70Z" fill="#2f4a36" stroke="#3e2a1c" stroke-width="2"/>
+    <circle cx="46" cy="32" r="7" fill="#b8913a" stroke="#3e2a1c" stroke-width="2"/>
+    <text x="58" y="26" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#3e2a1c">Dapitan</text>
+    <text x="95" y="100" font-family="Georgia,serif" font-size="11" fill="#f8f1df">MINDANAO</text>
+    <text x="8" y="100" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#3e2a1c">Sulu Sea</text>
+    <text x="150" y="20" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#3e2a1c">Bohol Sea</text>
+    <text x="14" y="180" font-family="Georgia,serif" font-size="9" fill="#3e2a1c">Dapitan is now in Zamboanga del Norte</text></svg>
+    <figcaption>Schematic map (not to scale) showing Dapitan on the northwest coast of Mindanao.</figcaption></figure>
+</div></section>
+
+<section class="card" id="s2"><div class="num">2</div><div>
+  <h2><svg class="ic"><use href="#sun"/></svg>Life in Exile</h2><span class="tag">1892–1896</span>
+  <p>Rizal built a seaside home in Talisay, about a kilometre from town, with a farm, a school and a clinic. His days mixed farming, teaching, treating patients, studying languages, sculpting and writing. In poems such as <i>Mi Retiro</i> and <i>Himno a Talisay</i> he described his quiet life there.</p>
+  <figure class="photo-fig">
+    <a href="https://upload.wikimedia.org/wikipedia/commons/1/18/Rizal_Shrine_Dapitan_Casa_Residencia_%28Talisay%2C_Dapitan%2C_Zamboanga_Del_Norte%3B_10-16-2023%29.jpg" target="_blank" rel="noopener" title="Open full size"><img onerror="this.onerror=null;this.outerHTML='<div class=\'img-missing\'>Photo could not load. Open this file in a web browser with internet access, or embed the image file.</div>'" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/1/18/Rizal_Shrine_Dapitan_Casa_Residencia_%28Talisay%2C_Dapitan%2C_Zamboanga_Del_Norte%3B_10-16-2023%29.jpg" alt="Casa Residencia at the Rizal Shrine in Talisay, Dapitan" loading="lazy"></a>
+    <figcaption>Casa Residencia at the Rizal Shrine, Talisay, Dapitan — the reconstructed main house associated with Rizal's years in exile.</figcaption>
+    <div class="photo-credit">Photo: Patrickroque01 · Wikimedia Commons · CC BY-SA 4.0</div>
+  </figure>
+  <figure class="fig"><svg viewBox="0 0 300 130" role="img" aria-label="Illustration of three huts by the sea">
+    <rect width="300" height="130" fill="#f8f1df"/><rect y="98" width="300" height="32" fill="#2f4a36" opacity=".35"/>
+    <path d="M0 100q40-8 80 0t80 0 80 0 60 0v30H0z" fill="#2f4a36" opacity=".5"/>
+    <g stroke="#3e2a1c" stroke-width="2" stroke-linejoin="round">
+      <rect x="30" y="62" width="62" height="38" fill="#e9dcc3"/><path d="M24 62L61 32l37 30z" fill="#b8913a"/>
+      <path d="M118 66l18-12h30l18 12v34H118z" fill="#e9dcc3"/><path d="M112 66l22-24h34l22 24z" fill="#b8913a"/>
+      <path d="M212 74l12-12h26l12 12v26H212z" fill="#e9dcc3"/><path d="M206 74l17-24h28l17 24z" fill="#b8913a"/></g>
+    <circle cx="272" cy="26" r="11" fill="#b8913a"/></svg>
+    <figcaption>Illustration: the Talisay houses, built in square, hexagonal and octagonal shapes.</figcaption></figure>
+  <figure class="photo-fig">
+    <a href="https://upload.wikimedia.org/wikipedia/commons/6/62/Jose_Rizal_Historical_Marker.jpg" target="_blank" rel="noopener" title="Open full size"><img onerror="this.onerror=null;this.outerHTML='<div class=\'img-missing\'>Photo could not load. Open this file in a web browser with internet access, or embed the image file.</div>'" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/6/62/Jose_Rizal_Historical_Marker.jpg" alt="Historical marker for Jose Rizal in Dapitan" loading="lazy"></a>
+    <figcaption>Historical marker for Jose Rizal in Dapitan, Zamboanga del Norte (photographed March 2023).</figcaption>
+    <div class="photo-credit">Photo: Wikimedia Commons · CC BY-SA 4.0 · author on file page</div>
+  </figure>
+</div></section>
+
+<div class="h-band">Contributions in Five Fields</div>
+<div class="pillars">
+<div><svg class="ic"><use href="#book"/></svg>Education</div><div><svg class="ic"><use href="#med"/></svg>Medicine</div><div><svg class="ic"><use href="#leaf"/></svg>Agriculture</div><div><svg class="ic"><use href="#boat"/></svg>Business</div><div><svg class="ic"><use href="#flask"/></svg>Science</div></div>
+
+<section class="card" id="s3"><div class="num">3</div><div>
+  <h2><svg class="ic"><use href="#book"/></svg>Contribution to Education</h2><span class="tag">From 1893</span>
+  <p>Rizal opened a school for boys at Talisay. It began with a few pupils and grew to around twenty. He taught Spanish, English, mathematics and geography, plus practical skills such as farming, carpentry and surveying, together with discipline, honesty and love of work.</p>
+  <figure class="photo-fig">
+    <a href="https://upload.wikimedia.org/wikipedia/commons/0/0a/Rizal%27s_Makeshift_School.jpg" target="_blank" rel="noopener" title="Open full size"><img onerror="this.onerror=null;this.outerHTML='<div class=\'img-missing\'>Photo could not load. Open this file in a web browser with internet access, or embed the image file.</div>'" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Rizal%27s_Makeshift_School.jpg" alt="Hut titled Rizal's Makeshift School on Wikimedia Commons" loading="lazy"></a>
+    <figcaption>Photograph titled “Rizal’s Makeshift School” on Wikimedia Commons. Rizal taught his pupils at his home in Talisay.</figcaption>
+    <div class="photo-credit">Photo: Orazunwa · Wikimedia Commons · CC BY-SA 3.0</div>
+  </figure>
+</div></section>
+
+<section class="card" id="s4"><div class="num">4</div><div>
+  <h2><svg class="ic"><use href="#med"/></svg>Contribution to Medicine</h2><span class="tag">Doctor of the people</span>
+  <p>As an ophthalmologist, Rizal treated eye diseases and performed surgeries. Poor patients received free consultation and medicine, while wealthy patients paid for his skills. He also recommended local medicinal plants. When his mother, Teodora Alonso, joined him, he operated on her failing eyesight.</p>
+  <figure class="photo-fig">
+    <a href="https://upload.wikimedia.org/wikipedia/commons/8/86/Casa_Redonda_Octogon_Clinic_of_Rizal.JPG" target="_blank" rel="noopener" title="Open full size"><img onerror="this.onerror=null;this.outerHTML='<div class=\'img-missing\'>Photo could not load. Open this file in a web browser with internet access, or embed the image file.</div>'" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/8/86/Casa_Redonda_Octogon_Clinic_of_Rizal.JPG" alt="Casa Redonda, the octagonal clinic building associated with Rizal in Dapitan" loading="lazy"></a>
+    <figcaption>Casa Redonda, the octagonal structure at the Rizal Shrine associated with his clinic and students' quarters.</figcaption>
+    <div class="photo-credit">Photo: Iloilo Wanderer · Wikimedia Commons · CC BY-SA 4.0</div>
+  </figure>
+  <figure class="photo-fig">
+    <a href="https://upload.wikimedia.org/wikipedia/commons/d/d1/Dr._Jose_Rizal_Memorial_Hospital_Historical_Marker.jpg" target="_blank" rel="noopener" title="Open full size"><img onerror="this.onerror=null;this.outerHTML='<div class=\'img-missing\'>Photo could not load. Open this file in a web browser with internet access, or embed the image file.</div>'" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Dr._Jose_Rizal_Memorial_Hospital_Historical_Marker.jpg" alt="Historical marker of the Dr. Jose Rizal Memorial Hospital in Dapitan" loading="lazy"></a>
+    <figcaption>Historical marker of the Dr. Jose Rizal Memorial Hospital in Dapitan, a hospital named in his honour.</figcaption>
+    <div class="photo-credit">Photo: Wikimedia Commons · license and author on file page</div>
+  </figure>
+</div></section>
+
+<section class="card" id="s5"><div class="num">5</div><div>
+  <h2><svg class="ic"><use href="#leaf"/></svg>Contribution to Agriculture</h2><span class="tag">Talisay farm</span>
+  <p>With lottery winnings he bought about 16 hectares of land at Talisay. There he planted fruit trees, coconut, abaca (hemp), coffee, cacao and sugarcane. He taught neighbours and his pupils improved farming methods.</p>
+  <figure class="photo-fig">
+    <img class="slot" src="images/5-agriculture.jpg" alt="Photograph of farming or crops at Rizal’s Talisay farm" loading="lazy" onload="var g=this.parentNode;g.classList.add('has-photo');g.querySelector('.photo-credit').textContent='Photo: see References for source and license'">
+    <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of Rizal’s farm"><rect width="400" height="170" fill="#e9dcc3"/><circle cx="360" cy="34" r="20" fill="#b8913a"/><rect y="148" width="400" height="22" fill="#2f4a36" opacity=".45"/><g transform="translate(40,148)"><path d="M0 0q5-28 0-62" fill="none" stroke="#3e2a1c" stroke-width="5"/><g fill="#2f4a36"><path d="M0-62q-30-10-42 8q26-8 42-8z"/><path d="M0-62q30-10 42 8q-26-8-42-8z"/><path d="M0-62q-12-28-36-24q22 8 36 24z"/><path d="M0-62q12-28 36-24q-22 8-36 24z"/></g><circle cx="-4" cy="-58" r="4" fill="#b8913a"/></g><g transform="translate(100,148)"><path d="M0 0q5-28 0-62" fill="none" stroke="#3e2a1c" stroke-width="5"/><g fill="#2f4a36"><path d="M0-62q-30-10-42 8q26-8 42-8z"/><path d="M0-62q30-10 42 8q-26-8-42-8z"/><path d="M0-62q-12-28-36-24q22 8 36 24z"/><path d="M0-62q12-28 36-24q-22 8-36 24z"/></g><circle cx="-4" cy="-58" r="4" fill="#b8913a"/></g><path d="M150 150q-5-12-14-10q4 8 14 10zM150 150q5-12 14-10q-4 8-14 10z" fill="#2f4a36"/><path d="M182 150q-5-12-14-10q4 8 14 10zM182 150q5-12 14-10q-4 8-14 10z" fill="#2f4a36"/><path d="M214 150q-5-12-14-10q4 8 14 10zM214 150q5-12 14-10q-4 8-14 10z" fill="#2f4a36"/><path d="M246 150q-5-12-14-10q4 8 14 10zM246 150q5-12 14-10q-4 8-14 10z" fill="#2f4a36"/><path d="M278 150q-5-12-14-10q4 8 14 10zM278 150q5-12 14-10q-4 8-14 10z" fill="#2f4a36"/><path d="M310 150q-5-12-14-10q4 8 14 10zM310 150q5-12 14-10q-4 8-14 10z" fill="#2f4a36"/><path d="M342 150q-5-12-14-10q4 8 14 10zM342 150q5-12 14-10q-4 8-14 10z" fill="#2f4a36"/><path d="M374 150q-5-12-14-10q4 8 14 10zM374 150q5-12 14-10q-4 8-14 10z" fill="#2f4a36"/><text x="200" y="100" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#3e2a1c">Coconut · abaca (hemp) · coffee · cacao · sugarcane</text></svg>
+    <figcaption>Illustration: crops grown on Rizal’s Talisay farm.</figcaption>
+    <div class="photo-credit">Original vector illustration, not a photograph</div>
+  </figure>
+</div></section>
+
+<section class="card" id="s6"><div class="num">6</div><div>
+  <h2><svg class="ic"><use href="#boat"/></svg>Contribution to Business</h2><span class="tag">Livelihood</span>
+  <p>Beyond farming, Rizal took part in fishing, the hemp trade and other local enterprises. He encouraged cooperation among townspeople so that producers could earn fairer returns, helping Dapitan’s economy grow.</p>
+  <figure class="photo-fig">
+    <img class="slot" src="images/6-business.jpg" alt="Photograph of fishing or trade around Dapitan Bay" loading="lazy" onload="var g=this.parentNode;g.classList.add('has-photo');g.querySelector('.photo-credit').textContent='Photo: see References for source and license'">
+    <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of fishing and trade"><rect width="400" height="170" fill="#e9dcc3"/><circle cx="340" cy="36" r="20" fill="#b8913a"/><path d="M0 110q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v60H0z" fill="#2f4a36" opacity=".55"/><path d="M110 112h110l-16 22h-78z" fill="#3e2a1c"/><path d="M165 112V50l44 56z" fill="#f8f1df" stroke="#3e2a1c" stroke-width="2"/><g stroke="#3e2a1c" stroke-width="2"><rect x="270" y="128" width="30" height="26" rx="8" fill="#d3ad84"/><rect x="302" y="128" width="30" height="26" rx="8" fill="#d3ad84"/><rect x="286" y="102" width="30" height="26" rx="8" fill="#d3ad84"/></g><circle cx="356" cy="146" r="9" fill="#b8913a" stroke="#3e2a1c" stroke-width="2"/><g fill="#f8f1df" stroke="#3e2a1c" stroke-width="1.5"><ellipse cx="50" cy="146" rx="18" ry="8"/><path d="M68 146l12-8v16z"/></g><text x="200" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#3e2a1c">Fishing · hemp trade · local enterprise</text></svg>
+    <figcaption>Illustration: fishing and the trade in hemp and other goods around Dapitan Bay.</figcaption>
+    <div class="photo-credit">Original vector illustration, not a photograph</div>
+  </figure>
+</div></section>
+
+<section class="card" id="s7"><div class="num">7</div><div>
+  <h2><svg class="ic"><use href="#flask"/></svg>Contribution to Science</h2><span class="tag">Naturalist</span>
+  <p>Rizal observed and collected shells, insects, reptiles and plants, and sent specimens to scientists in Europe. Three species were named in his honour: <i>Draco rizali</i> (a flying lizard), <i>Apogonia rizali</i> (a beetle) and <i>Rhacophorus rizali</i> (a tree frog).</p>
+  <figure class="photo-fig">
+    <img class="slot" src="images/7-science.jpg" alt="Photograph of specimens or species named after Rizal" loading="lazy" onload="var g=this.parentNode;g.classList.add('has-photo');g.querySelector('.photo-credit').textContent='Photo: see References for source and license'">
+    <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of three species named after Rizal"><rect width="400" height="170" fill="#e9dcc3"/><g><rect x="18" y="14" width="112" height="124" rx="6" fill="#f8f1df" stroke="#b8913a" stroke-width="2"/><g transform="translate(74,70)" fill="#2f4a36"><ellipse rx="26" ry="9"/><path d="M26 0q26 4 30 14q-20-4-30-8z"/><path d="M-12-6l-14-22 30 10z" opacity=".6"/><path d="M-12 6l-14 22 30-10z" opacity=".6"/><circle cx="-22" cy="-2" r="2" fill="#f8f1df"/></g><text x="74" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" font-style="italic" fill="#3e2a1c">Draco rizali</text></g><g><rect x="144" y="14" width="112" height="124" rx="6" fill="#f8f1df" stroke="#b8913a" stroke-width="2"/><g transform="translate(200,68)"><ellipse rx="18" ry="24" fill="#3e2a1c"/><path d="M0-22V24" stroke="#b8913a" stroke-width="2"/><circle cy="-28" r="8" fill="#3e2a1c"/><g stroke="#3e2a1c" stroke-width="2.5" fill="none"><path d="M-17-8l-14-8M-18 4l-16 2M-16 16l-14 10M17-8l14-8M18 4l16 2M16 16l14 10"/></g></g><text x="200" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" font-style="italic" fill="#3e2a1c">Apogonia rizali</text></g><g><rect x="270" y="14" width="112" height="124" rx="6" fill="#f8f1df" stroke="#b8913a" stroke-width="2"/><g transform="translate(326,72)" fill="#2f4a36"><ellipse rx="24" ry="17"/><circle cx="-12" cy="-16" r="7"/><circle cx="12" cy="-16" r="7"/><circle cx="-12" cy="-16" r="2.5" fill="#f8f1df"/><circle cx="12" cy="-16" r="2.5" fill="#f8f1df"/><path d="M-22 10l-14 12h18zM22 10l14 12h-18z"/></g><text x="326" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" font-style="italic" fill="#3e2a1c">Rhacophorus rizali</text></g><text x="200" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#3e2a1c">Flying lizard · beetle · tree frog</text></svg>
+    <figcaption>Illustration: three species named in Rizal’s honour.</figcaption>
+    <div class="photo-credit">Original vector illustration, not a photograph</div>
+  </figure>
+</div></section>
+
+<section class="card" id="s8"><div class="num">8</div><div>
+  <h2><svg class="ic"><use href="#heart"/></svg>Relationship with Josephine Bracken</h2><span class="tag">1895</span>
+  <p>Josephine Bracken came to Dapitan with her adoptive father, George Taufer, who sought treatment for his failing eyesight. She and Rizal fell in love and lived together at Talisay, since the Church would not marry them.</p>
+  <figure class="photo-fig">
+    <img class="slot" src="images/8-josephine.jpg" alt="Photograph of Josephine Bracken" loading="lazy" onload="var g=this.parentNode;g.classList.add('has-photo');g.querySelector('.photo-credit').textContent='Photo: see References for source and license'">
+    <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of a seaside home with a heart"><rect width="400" height="170" fill="#e9dcc3"/><circle cx="60" cy="36" r="18" fill="#b8913a"/><rect y="124" width="400" height="46" fill="#2f4a36" opacity=".5"/><g stroke="#3e2a1c" stroke-width="2" stroke-linejoin="round"><rect x="150" y="84" width="100" height="42" fill="#f8f1df"/><path d="M140 84l60-40 60 40z" fill="#b8913a"/><rect x="190" y="100" width="20" height="26" fill="#d3ad84"/></g><g transform="translate(330,126)"><path d="M0 0q5-28 0-62" fill="none" stroke="#3e2a1c" stroke-width="5"/><g fill="#2f4a36"><path d="M0-62q-30-10-42 8q26-8 42-8z"/><path d="M0-62q30-10 42 8q-26-8-42-8z"/><path d="M0-62q-12-28-36-24q22 8 36 24z"/><path d="M0-62q12-28 36-24q-22 8-36 24z"/></g><circle cx="-4" cy="-58" r="4" fill="#b8913a"/></g><path d="M200 36s-26-14-26-30a14 14 0 0 1 26-2 14 14 0 0 1 26 2c0 16-26 30-26 30z" transform="translate(0,6)" fill="#8a3b25"/></svg>
+    <figcaption>Illustration: a home by the sea at Talisay, where Rizal and Josephine Bracken lived.</figcaption>
+    <div class="photo-credit">Original vector illustration, not a photograph</div>
+  </figure>
+</div></section>
+
+<section class="card" id="s9"><div class="num">9</div><div>
+  <h2><svg class="ic"><use href="#drop"/></svg>Community Development</h2><span class="tag">Public works</span>
+  <p>With his pupils, Rizal built a water system that brought clean water for drinking and irrigation. He also remodelled the town plaza, made a large relief map of Mindanao, helped drain marshes to reduce malaria and introduced coconut-oil street lamps.</p>
+  <figure class="photo-fig">
+    <img class="slot" src="images/9-community.jpg" alt="Photograph of the water system or plaza in Dapitan" loading="lazy" onload="var g=this.parentNode;g.classList.add('has-photo');g.querySelector('.photo-credit').textContent='Photo: see References for source and license'">
+    <svg viewBox="0 0 400 170" role="img" aria-label="Illustration of the Dapitan water system and street lamps"><rect width="400" height="170" fill="#e9dcc3"/><path d="M0 126q40-60 120-62v66H0z" fill="#2f4a36" opacity=".6"/><rect x="118" y="70" width="190" height="16" fill="#b8913a" stroke="#3e2a1c" stroke-width="2"/><rect x="146" y="86" width="168" height="44" fill="#f8f1df" stroke="#3e2a1c" stroke-width="2"/><path d="M150 128v-22a14 14 0 0 1 28 0v22z" fill="#e9dcc3" stroke="#3e2a1c" stroke-width="2"/><path d="M178 128v-22a14 14 0 0 1 28 0v22z" fill="#e9dcc3" stroke="#3e2a1c" stroke-width="2"/><path d="M206 128v-22a14 14 0 0 1 28 0v22z" fill="#e9dcc3" stroke="#3e2a1c" stroke-width="2"/><path d="M234 128v-22a14 14 0 0 1 28 0v22z" fill="#e9dcc3" stroke="#3e2a1c" stroke-width="2"/><path d="M262 128v-22a14 14 0 0 1 28 0v22z" fill="#e9dcc3" stroke="#3e2a1c" stroke-width="2"/><path d="M308 78h24v52h-24z" fill="#f8f1df" stroke="#3e2a1c" stroke-width="2"/><path d="M360 128V70" stroke="#3e2a1c" stroke-width="4"/><path d="M352 70h16l-4-12h-8z" fill="#b8913a" stroke="#3e2a1c" stroke-width="2"/><path d="M360 50q-6 6 0 8q6-2 0-8z" fill="#b8913a"/><path d="M80 52s-10 12-10 18a10 10 0 0 0 20 0c0-6-10-18-10-18z" fill="#2f4a36"/><text x="200" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#3e2a1c">Water system · aqueduct · coconut-oil street lamp</text></svg>
+    <figcaption>Illustration: the water system and coconut-oil street lamps Rizal helped build for Dapitan.</figcaption>
+    <div class="photo-credit">Original vector illustration, not a photograph</div>
+  </figure>
+</div></section>
+
+<section class="card" id="s10"><div class="num">10</div><div>
+  <h2><svg class="ic"><use href="#boat"/></svg>Departure from Dapitan</h2><span class="tag">July 31, 1896</span>
+  <p>Rizal asked to serve as a volunteer doctor in Cuba, and the request was approved. He left Dapitan on July 31, 1896 aboard the <i>España</i>. The Katipunan uprising broke out while he was at sea; he was arrested and, on December 30, 1896, executed in Manila.</p>
+  <figure class="photo-fig">
+    <svg viewBox="0 0 400 190" role="img" aria-label="Illustration of the steamer España leaving Dapitan" style="display:block;width:100%;height:auto;background:#f8f1df;border:3px solid #f8f1df;outline:1px solid #b8913a;border-radius:4px">
+      <rect width="400" height="190" fill="#e9dcc3"/><circle cx="330" cy="46" r="24" fill="#b8913a"/>
+      <path d="M0 150q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v40H0z" fill="#2f4a36"/>
+      <path d="M60 138h210l-24 28H84z" fill="#3e2a1c"/><rect x="100" y="112" width="120" height="26" fill="#f8f1df" stroke="#3e2a1c" stroke-width="2"/>
+      <rect x="196" y="82" width="22" height="30" fill="#b8913a" stroke="#3e2a1c" stroke-width="2"/><path d="M207 80q-8-14 6-24t4-22" fill="none" stroke="#3e2a1c" stroke-width="3" opacity=".5"/>
+      <path d="M150 112V62M150 66l40 40h-40" fill="#f8f1df" stroke="#3e2a1c" stroke-width="2"/>
+      <text x="200" y="182" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#f8f1df">Steamer España · July 31, 1896</text></svg>
+    <figcaption>Illustration: Rizal leaves Dapitan aboard the steamer <i>España</i> on July 31, 1896.</figcaption>
+    <div class="photo-credit">Original vector illustration, not a photograph</div>
+  </figure>
+</div></section>
+
+<div class="tech">
+  <h2>How Technology Helps Teach History</h2>
+  <p>“Technology makes learning history more interesting, accessible, and interactive. Through digital infographics, photographs, illustrations, and other multimedia resources, students can better understand historical events and appreciate the contributions of important Filipino heroes. It also allows historical information to be presented in an organized and engaging way.”</p>
+</div>
+
+<section class="quiz" id="quiz" aria-label="Quick quiz">
+  <h2>Test Yourself</h2><div>Five quick questions on Rizal in Dapitan.</div>
+  <div id="qz"></div><div class="score" id="qs"></div>
+</section>
+<div class="refs">
+  <h2>References</h2>
+  <ol>
+    <li>National Historical Commission of the Philippines. “Rizal Shrine Dapitan.” nhcp.gov.ph/rizal-shrine-dapitan/</li>
+    <li>National Historical Commission. <i>The Rizal Shrine at Dapitan City.</i> Manila: National Historical Commission, 1973.</li>
+    <li>Guerrero, Léon Ma. <i>The First Filipino: A Biography of José Rizal.</i> Manila: National Historical Institute.</li>
+    <li>Ocampo, Ambeth R. <i>Rizal Without the Overcoat.</i> Pasig City: Anvil Publishing.</li>
+    <li>Coates, Austin. <i>Rizal: Philippine Nationalist and Martyr.</i> Hong Kong: Oxford University Press, 1968.</li>
+    <li>GMA News. “Dapitan in Mindanao named historical zone.” gmanetwork.com/news/pinoyabroad/dispatch/222238/dapitan-in-mindanao-named-historical-zone/story</li>
+    <li>Philippine Daily Inquirer. “Retracing Rizal’s steps.” business.inquirer.net/272607/retracing-rizals-steps</li>
+    <li>Rappler. Report on Rizal’s 16-hectare Talisay land. rappler.com/?p=1552163</li>
+  </ol>
+  <h2 style="margin-top:14px">Image Credits</h2>
+  <ol>
+    <li>Dr. José Rizal portrait — Wikimedia Commons, “Dr Jose Rizal.jpg” (public domain): <a href="https://commons.wikimedia.org/wiki/File:Dr_Jose_Rizal.jpg" target="_blank" rel="noopener">source and license</a>.</li>
+    <li>Casa Residencia — Patrickroque01, Wikimedia Commons (CC BY-SA 4.0): <a href="https://commons.wikimedia.org/wiki/File:Rizal_Shrine_Dapitan_Casa_Residencia_(Talisay,_Dapitan,_Zamboanga_Del_Norte;_10-16-2023).jpg" target="_blank" rel="noopener">source and license</a>.</li>
+    <li>Rizal's Makeshift School — Orazunwa, Wikimedia Commons (CC BY-SA 3.0): <a href="https://commons.wikimedia.org/wiki/File:Rizal%27s_Makeshift_School.jpg" target="_blank" rel="noopener">source and license</a>.</li>
+    <li>Casa Redonda clinic — Iloilo Wanderer, Wikimedia Commons (CC BY-SA 4.0): <a href="https://commons.wikimedia.org/wiki/File:Casa_Redonda_Octogon_Clinic_of_Rizal.JPG" target="_blank" rel="noopener">source and license</a>.</li>
+    <li>Jose Rizal Historical Marker (Dapitan) — Wikimedia Commons (CC BY-SA 4.0): <a href="https://commons.wikimedia.org/wiki/File:Jose_Rizal_Historical_Marker.jpg" target="_blank" rel="noopener">file page (author and license)</a>.</li>
+    <li>Dr. Jose Rizal Memorial Hospital Historical Marker — Wikimedia Commons : <a href="https://commons.wikimedia.org/wiki/File:Dr._Jose_Rizal_Memorial_Hospital_Historical_Marker.jpg" target="_blank" rel="noopener">file page (author and license)</a>.</li>
+    <li>“José Rizal Memorial Protected Landscape.” Wikipedia (building descriptions: Casa Residencia, Casa Redonda, Casa Cuadrada).</li>
+  </ol>
+  <p class="note">The portrait is a historical photograph. The Dapitan site photographs show the present-day reconstructed shrine buildings, not photographs taken during Rizal's lifetime. The map, hut scene, ship scene and the drawings for sections 5 to 9 are original vector illustrations. Check the author and license on each Wikimedia Commons file page before submitting.</p>
+</div>
+
+<footer>RIZAL IN DAPITAN: A DIGITAL LEGACY · Academic infographic</footer>
+</div>
+<script>
+(function(){
+var ev=[["July 17, 1892","Arrival in Dapitan","Rizal reaches Dapitan aboard the steamer Cebu, exiled by Spanish authorities after founding La Liga Filipina in Manila."],
+["1892","Relief Map of Mindanao","With his former teacher Fr. Francisco de Paula Sanchez, Rizal builds a large relief map of Mindanao in the town plaza. It is now a National Cultural Treasure."],
+["1892","Talisay land bought","After a lottery win, Rizal buys a 16-hectare estate at Talisay, about a kilometre from the town, and later builds his houses, school and clinic there."],
+["1893","School for boys","Rizal opens a school at Talisay, teaching languages, mathematics, geography and practical skills."],
+["Aug 1893","His mother visits","Teodora Alonso and Rizal’s sister come to Dapitan, where Rizal operates on his mother’s eyes."],
+["1895","Water system","With his pupils, Rizal builds a water system that supplies water for drinking and irrigation."],
+["1895","Josephine Bracken","Josephine arrives with her adoptive father, who seeks treatment for his eyes, and she and Rizal fall in love."],
+["Oct 1895","Mi Retiro","Rizal writes the poem Mi Retiro, describing his quiet life by the sea in Talisay."],
+["July 31, 1896","Leaves Dapitan","Rizal sails aboard the España after being approved to serve as a volunteer doctor in Cuba."]];
+var b=document.getElementById('tlb'),p=document.getElementById('tlp');
+function show(i){[].forEach.call(b.children,function(x,j){x.setAttribute('aria-pressed',j===i)});p.innerHTML='<b></b><span></span>';p.firstChild.textContent=ev[i][0]+' · '+ev[i][1];p.lastChild.textContent=ev[i][2]}
+ev.forEach(function(e,i){var x=document.createElement('button');x.textContent=e[0];x.setAttribute('aria-pressed','false');x.onclick=function(){show(i)};b.appendChild(x)});show(0);
+var qs=[["When did Rizal arrive in Dapitan?",["July 17, 1892","July 31, 1896","December 30, 1896"],0,"He arrived on July 17, 1892 and stayed until July 31, 1896."],
+["Which species named after Rizal is a flying lizard?",["Apogonia rizali","Draco rizali","Rhacophorus rizali"],1,"Draco rizali is a flying lizard. Apogonia rizali is a beetle and Rhacophorus rizali a tree frog."],
+["What did Rizal’s water system provide?",["Drinking water and irrigation","Electricity for the plaza","A canal for ships"],0,"It brought water for drinking and for irrigating fields."],
+["About how large was the Talisay estate he bought?",["1.6 hectares","16 hectares","160 hectares"],1,"The estate was about 16 hectares."],
+["Why did Rizal leave Dapitan in July 1896?",["He was pardoned and went home to Calamba","He was approved to serve as a volunteer doctor in Cuba","He escaped on a fishing boat"],1,"His request to serve as a doctor in Cuba was approved."]];
+var z=document.getElementById('qz'),s=document.getElementById('qs'),score=0,done=0;
+qs.forEach(function(q){var d=document.createElement('div'),h=document.createElement('p'),o=document.createElement('div'),f=document.createElement('div');h.className='q';h.textContent=q[0];o.className='opts';f.className='fb';
+q[1].forEach(function(a,i){var x=document.createElement('button');x.textContent=a;x.onclick=function(){if(d.dataset.d)return;d.dataset.d=1;done++;var r=i===q[2];if(r)score++;x.className=r?'ok':'no';o.children[q[2]].className='ok';f.textContent=(r?'Correct. ':'Not quite. ')+q[3];if(done===qs.length)s.textContent='Your score: '+score+' / '+qs.length+(score===qs.length?'. Excellent!':'. Review the sections above and try again.')};o.appendChild(x)});
+d.appendChild(h);d.appendChild(o);d.appendChild(f);z.appendChild(d)});
+var bar=document.getElementById('bar');
+function pr(){var h=document.documentElement;bar.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%'}
+addEventListener('scroll',pr,{passive:true});pr();
+var cs=document.querySelectorAll('.card');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});cs.forEach(function(c){c.classList.add('reveal');io.observe(c)})}
+})();
+</script>
+<script>
+(function(){
+var K='rizalPhotos',S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function keep(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}
+document.querySelectorAll('.card').forEach(function(card){
+card.querySelectorAll('.photo-fig,.fig').forEach(function(fig,n){
+var id=card.id+'-'+n,cr=fig.querySelector('.photo-credit');
+var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.hidden=true;
+var btn=document.createElement('button');btn.type='button';btn.className='addph';btn.textContent='Add or replace photo';
+btn.onclick=function(){inp.click()};
+function show(src,credit){
+var im=fig.querySelector('img.slot')||fig.querySelector('img');
+if(!im){im=document.createElement('img');im.className='slot';im.alt='Photo added by the author';fig.insertBefore(im,fig.firstChild)}
+im.removeAttribute('onload');im.removeAttribute('onerror');im.removeAttribute('hidden');im.src=src;
+fig.classList.add('has-photo');
+if(!cr){cr=document.createElement('div');cr.className='photo-credit';fig.appendChild(cr)}
+if(credit)cr.textContent=credit}
+inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){var i=new Image();i.onload=function(){
+var k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);
+c.getContext('2d').drawImage(i,0,0,c.width,c.height);var src=c.toDataURL('image/jpeg',.82);
+var credit=prompt('Photo credit (photographer, source, license):','')||'Photo: source and license listed in References';
+show(src,credit);S[id]={src:src,credit:credit};
+if(!keep())alert('The photo is shown, but this browser could not remember it. Use “Download a copy with my photos” to keep it.')};
+i.src=r.result};r.readAsDataURL(f)};
+fig.appendChild(inp);fig.appendChild(btn);
+if(S[id])show(S[id].src,S[id].credit)})});
+var sb=document.getElementById('savecopy');
+if(sb)sb.onclick=function(){var c=document.documentElement.cloneNode(true);
+c.querySelectorAll('.addph,input[type=file]').forEach(function(e){e.remove()});
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));
+a.download='Rizal_in_Dapitan_with_my_photos.html';document.body.appendChild(a);a.click();a.remove()};
+})();
+</script>
+</body>
+</html>
